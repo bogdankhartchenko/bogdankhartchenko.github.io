@@ -178,5 +178,5 @@ hook(window.HTMLImageElement,"src");hookSet(window.HTMLImageElement);hookSet(win
 	<!-- Start of bodyEnd -->
     
     <!-- End of bodyEnd -->
-<script>addEventListener("load",function(){setTimeout(function(){document.querySelectorAll("img[loading=lazy]").forEach(function(i){if(i.getClientRects().length)i.loading="eager"})},300)})</script></body>
+<script>addEventListener("load",function(){setTimeout(function(){document.querySelectorAll("img[loading=lazy]").forEach(function(i){if(i.getClientRects().length)i.loading="eager"})},300)})</script><script data-fav-swap>(function(){var m={"/":"index","/bro":"bro","/illustration-system":"illustration-system"};function set(){var p=location.pathname.replace(/\.html$/,"").replace(/\/+$/,"")||"/";var n=m[p];if(!n)return;document.querySelectorAll('link[rel="icon"],link[rel="apple-touch-icon"]').forEach(function(l){var h=l.getAttribute("href")||"",x=h.replace(/favicons\/[a-z-]+?(\.svg|-32\.png|-180\.png)$/,"favicons/"+n+"$1");if(x!==h)l.setAttribute("href",x)})}["pushState","replaceState"].forEach(function(k){var o=history[k];history[k]=function(){var r=o.apply(this,arguments);setTimeout(set,0);return r}});addEventListener("popstate",function(){setTimeout(set,0)})})()</script></body>
 </html>
