@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head><script data-form-own>(function(){var own=/(^|\.)bohdan\.pages\.dev$/.test(location.hostname)?"/api/contact":"https://bohdan.pages.dev/api/contact",f=window.fetch;window.fetch=function(u,o){try{var url=typeof u==="string"?u:(u&&u.url)||"";if(o&&o.method==="POST"&&o.body instanceof FormData&&url.indexOf("https://api.framer.com/forms/")===0){var t=this,a=arguments;return f.call(window,own,{method:"POST",body:o.body}).then(function(r){if(r.ok||r.status===422)return r;throw 0}).catch(function(){return f.apply(t,a)})}}catch(e){}return f.apply(this,arguments)}})()</script>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Illustration system: closing section and footer</title>
+<style>html,body{margin:0;height:100%;background:#000;overflow:hidden}iframe{border:0;width:100%;height:100%;display:block}</style>
+</head>
+<body>
+<!-- Shows only the last section (#pushback) and the footer of /illustration-system, for embeds.
+     The case page is loaded as it is; everything else on it is hidden from outside. Copied by mirror-site.sh. -->
+<iframe id="f" src="./illustration-system" title="Illustration system: closing section and footer"></iframe>
+<script>
+(function () {
+  var f = document.getElementById("f"), KEEP = ["pushback", "site-footer"], runs = 0;
+  function trim() {
+    var d; try { d = f.contentDocument } catch (e) { return }
+    if (!d || !d.body) return
+    var keep = KEEP.map(function (id) { return d.getElementById(id) }).filter(Boolean)
+    if (keep.length < KEEP.length) return
+    if (!d.getElementById("embed-trim")) {
+      var s = d.createElement("style"); s.id = "embed-trim"
+      s.textContent = "[data-embed-hide]{display:none!important}html,body{background:#000!important}html{scrollbar-width:none}body::-webkit-scrollbar,html::-webkit-scrollbar{display:none}"
+      d.head.appendChild(s)
+      d.addEventListener("click", function (e) {
+        var a = e.target && e.target.closest ? e.target.closest("a[href]") : null
+        if (!a) return
+        e.preventDefault(); e.stopPropagation(); window.open(a.href, "_blank", "noopener")
+      }, true)
+    }
+    var holds = function (n) { return keep.some(function (k) { return n === k || n.contains(k) }) }
+    keep.forEach(function (k) {
+      for (var n = k; n && n.parentElement && n !== d.body; n = n.parentElement) {
+        Array.prototype.forEach.call(n.parentElement.children, function (c) {
+          if (c.tagName === "SCRIPT" || c.tagName === "STYLE" || c.tagName === "LINK") return
+          if (!holds(c) && !c.hasAttribute("data-embed-hide")) c.setAttribute("data-embed-hide", "")
+        })
+      }
+    })
+    Array.prototype.forEach.call(d.querySelectorAll("#site-nav"), function (n) { n.setAttribute("data-embed-hide", "") })
+    try { f.contentWindow.scrollTo(0, 0) } catch (e) {}
+    try { parent.postMessage({ embedOutroHeight: d.documentElement.scrollHeight }, "*") } catch (e) {}
+  }
+  f.addEventListener("load", trim)
+  var t = setInterval(function () { trim(); if (++runs > 40) clearInterval(t) }, 250)
+})()
+</script>
+</body>
+</html>
